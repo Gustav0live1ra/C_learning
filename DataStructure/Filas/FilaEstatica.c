@@ -71,3 +71,21 @@ int consulta_Fila(Fila *fi, struct aluno *al){
     *al = fi->dados[fi->inicio];
     return 1;
 }
+
+/*questão 2*/
+int fura_Fila(Fila* fi, struct aluno al){
+    if(fi == NULL || fi->qnt == fi->capacidade) return 0;
+
+    if(fi->qnt == 0)
+        fi->final = (fi->final + 1) % fi->capacidade;
+    else 
+        fi->inicio = (fi->inicio-1 + fi->capacidade) % fi->capacidade; //somar e dividir capacidade impede que inicio aponte para uma pos fora do vetor
+    
+    fi->dados[fi->inicio] = al;
+    fi->qnt++;
+    return 1;
+
+    /*a sugestão do colega na letra b não funcionaria para o caso de inicio ser igual a 0, pois inicio resultaria em -1, que certamente é uma pos que não pertence ao vetor.
+    deixaria de ser estritamente uma fila, pois segundo a definição de fila só é permitido inserir novos elementos no fim, mas como ainda tem operações de fila, seria uma espécie de fila personalizada.*/
+}
+

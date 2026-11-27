@@ -17,5 +17,7 @@ int Fila_vazia(Fila* fi);
 int insere_Fila(Fila* fi, struct aluno al);
 int remove_Fila(Fila* fi);
 int consulta_Fila(Fila* fi, struct aluno *al);
+int fura_Fila(Fila *fi, struct aluno al);
+
 
 #endif

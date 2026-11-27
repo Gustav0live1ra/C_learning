@@ -55,7 +55,7 @@ int insere_Pilha(Pilha *pi, struct aluno al){ //push
 int remove_Pilha(Pilha *pi){ //pop
     if(pi == NULL) return 0;
     if(pi->qnt == 0) return 0;
-    pi->qnt--; //o topo desce uma posição, o valor antigo continua lá como lixo para eventualmente ser sobrescrito
+    pi->qnt--; //o topo desce uma posição, o valor antigo continua lá para eventualmente ser sobrescrito
     return 1;
 }
 
@@ -74,9 +74,3 @@ int esvazia_Pilha(Pilha *pi){
 }
 
 
-int main(void){
-    Pilha *pi = cria_Pilha(4);
-    while(!Pilha_vazia(pi)){
-        remove_Pilha(pi);
-    }
-}

@@ -468,3 +468,140 @@ int imprime_lista2(Lista *li){
 }
 
 //remoção do final: a remoção do final continua sendo O(N) pois é necessário encontrar o anterior, fazer ant->prox = no->prox e atualizar o último nó ( (*li) = ant). Como começamos do ultimo nó e precisamos encontrar o penultimo, faz-se necessário percorrer a lista inteira, logo O(N).
+
+
+void imprimeLista(Lista *li){
+    if(li == NULL || (*li) == NULL) return;
+
+    Elem *no = *li;
+    do{
+        printf("%d ", no->dados.matricula);
+        no = no->prox;
+    }while(no != *li);
+    printf("\n");
+}
+
+
+int maiormatricula(Lista *li, int *mat){
+    if(li == NULL || (*li) == NULL) return 0;
+
+    int maior = (*li)->dados.matricula;
+    Elem *no = (*li)->prox;
+    while(no != (*li)){
+        if(no->dados.matricula > maior)
+            maior = no->dados.matricula;
+        no = no->prox;
+    }
+    *mat = maior;
+    return 1;
+}
+
+int buscaCiclica(Lista *li, int k, struct aluno *al){
+    if(li == NULL || (*li) == NULL || k <= 0);
+
+    Elem *no = *li;
+    int tam = tamanho_lista(li);
+    int qnt_i = (k-1) % tam;  
+    while(qnt_i){
+        no = no->prox;
+        qnt_i--;
+    }
+    *al = no->dados;
+    return 1;
+}
+
+int removePos(Lista *li, int pos){
+    if(li == NULL || (*li) == NULL) return 0;
+    if(pos <=0) return 0;
+    
+    if(pos == 1){
+        remove_lista_inicio(li);
+    } else {
+        Elem *no = (*li)->prox, *ant = *li;
+        pos -= 2; 
+        while(no->prox != *li && pos){
+            ant = no;
+            no = no->prox;
+            pos--;
+        }
+        if(pos) return 0; //se pos > tamanho da lista
+
+        ant->prox = no->prox; //funciona em no sendo o ultimo e no caso generico
+        free(no);
+    }
+    return 1;
+}
+
+int rotacionaLista(Lista *li, int k){
+    if(li == NULL || (*li) == NULL) return 0;
+
+    int tam = tamanho_lista(li);
+    int qnt_d = k % tam; 
+    while(qnt_d){
+        *li = (*li)->prox;
+        qnt_d--;
+    }
+    return 1;
+}
+
+int concatenaListas(Lista *li1, Lista *li2){
+    if(li1 == NULL || li2 == NULL) return 0;
+    if((*li2) == NULL) return 1;
+
+    if((*li1) == NULL)
+        *li1 = *li2;
+    else {
+        Elem *no = *li1;
+        while(no->prox != *li1)
+            no = no->prox;
+        no->prox = *li2;
+
+        no = no->prox; //inicio da segunda lista;
+        while(no->prox != *li2)
+            no = no->prox;
+        no->prox = *li1;
+    }
+    *li2 = NULL;
+    return 1;
+}
+
+int Josephus(Lista *li, int k, int *sobrevivente){
+    if(li == NULL || (*li) == NULL) return 0;
+    if(k <= 0) return 0;
+    int tam = 1;
+    Elem *ult = *li;
+    while(ult->prox != *li){
+        ult = ult->prox;
+        tam++;
+    }
+
+    Elem *no = *li, *ant = NULL;
+    int qnt_a = (k-1) % tam;
+    while(tam > 1){
+        if(qnt_a){ //ainda houver avanços a serem feitos
+            ant = no;
+            no = no->prox;
+            qnt_a--;
+        } else {
+            if(no == *li){
+                (*li) = no->prox;
+                ult->prox = *li;
+                free(no);
+                no = *li;
+            }
+            else{
+                ant->prox = no->prox;
+                free(no);
+                no = ant->prox;
+            }
+            tam--;
+            qnt_a = (k-1) % tam;
+        }
+    }
+    *sobrevivente = no->dados.matricula;
+    free(no);
+    *li = NULL;
+    return 1;
+}
+
+ 

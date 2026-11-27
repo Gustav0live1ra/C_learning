@@ -399,3 +399,144 @@ int eh_palindromo(Lista* li){
     //custo O(N), com dois loops: um pra achar o ult e outro pra comparar uma metade da lista com a outra
     //não é possivel seguir essa estratégia na lista encadeada simples, pois dps de achar o ult não da pra voltar comparando, visto que não contém em seus nós o ponteiro ant.
 }
+
+void imprimeInversamente(Lista *li){
+    if(li == NULL || (*li) == NULL) return;
+
+    Elem *no = *li;
+    while(no->prox != NULL)
+        no = no->prox;
+    while(no->ant != NULL){
+        printf("%d ", no->dados.matricula);
+        no = no->ant;
+    }
+    printf("\n");
+}
+
+int listaConsistente(Lista *li){
+    if(li == NULL) return 0;
+    if(*li == NULL) return 1;
+    if((*li)->ant != NULL) return 0;
+    Elem *no = *li;
+    while(no->prox != NULL){
+        if(no->prox->ant != no) return 0;
+        no = no->prox;
+    }
+    return 1;
+}
+
+int removePos(Lista *li, int pos){
+    if(li == NULL || (*li) == NULL) return 0;
+    if(pos <= 0) return 0;
+
+    Elem *no = *li;
+    pos--; //já começa no inicio
+    while(no != NULL && pos){
+        no = no->prox;
+        pos--;
+    }
+    if(no == NULL) return 0;
+    if(no == *li){
+        if(no->prox = NULL)
+            *li = NULL;
+        else {
+            *li = no->prox;
+            (*li)->ant = NULL; 
+        }
+    } else {
+        no->ant->prox = no->prox;
+        if(no->prox != NULL)
+            no->prox->ant = no->ant;
+    }
+    free(no);
+    return 1;
+
+}
+
+int moveproInicio(Lista *li, int mat){
+    if(li == NULL || (*li) == NULL) return 0;
+    
+    Elem *no = *li;
+    while(no != NULL && no->dados.matricula != mat)
+        no = no->prox;
+    if(no == NULL) return 0;
+    if(no == *li) return 1;
+
+    no->ant->prox = no->prox;
+    if(no->prox != NULL)
+        no->prox->ant = no->ant;
+    
+    no->ant = NULL;
+    no->prox = *li;
+    (*li)->ant = no;
+    *li = no;
+
+    return 1;
+}
+
+int removeTodos(Lista *li, int mat){
+    if(li == NULL || (*li) == NULL) return 0;
+
+    Elem *no = *li;
+    int conta_removidos = 0;
+    while(no != NULL){
+        if(no->dados.matricula == mat){
+            if(no == *li){
+                *li = (*li)->prox;
+                if(*li != NULL)
+                    (*li)->ant = NULL;
+                free(no);
+                no = *li;
+            } 
+            else {
+                Elem *aux = no->prox;
+                no->ant->prox = no->prox;
+                if(no->prox != NULL)
+                    no->prox->ant = no->ant;
+                free(no);
+                no = aux;
+            }
+            conta_removidos++;
+        }
+        else
+            no = no->prox;
+    }
+    return conta_removidos;
+}
+
+
+int InverteLista(Lista *li){
+    if(li == NULL || (*li) == NULL) return 0;
+
+    Elem *no = *li, *aux;
+    while(no != NULL){
+        aux = no->prox;
+        no->prox = no->ant;
+        no->ant = aux;
+
+        if(aux == NULL){
+            *li = no;
+        }
+        no = aux;
+    }
+    return 1;
+}
+
+
+int ehPalindromo(Lista *li){
+    if(li == NULL || (*li) == NULL) return 0;
+    Elem *no = *li, *ult = *li;
+    int tam=1;
+    while(ult->prox != NULL){
+        ult = ult->prox;
+        tam++;
+    }
+
+    int i = tam / 2;
+    while(i--){
+        if(no->dados.matricula != ult->dados.matricula) return 0;
+        no = no->prox;
+        ult = ult->ant;
+    }
+    return 1;
+}
